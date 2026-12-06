@@ -27,6 +27,10 @@ jobs:
       - name: Extract project
         run: unzip -o BaxxyClient-fixed.zip -d project
 
+      - name: Fix Loom repositories
+        run: |
+          sed -i 's/RepositoriesMode.FAIL_ON_PROJECT_REPOS/RepositoriesMode.PREFER_PROJECT/g' project/settings.gradle
+
       - name: Build
         run: gradle -p project --no-daemon clean build
 
